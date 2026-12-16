@@ -1,0 +1,10 @@
+---
+// Plain paragraph, or a list when lines start with "* " (each "phrase: explanation").
+interface Props { text: string }
+const lines = Astro.props.text.split('\n').map((l) => l.trim()).filter(Boolean);
+const isList = lines.length > 1 && lines.every((l) => l.startsWith('* '));
+const split = (l: string) => { const i = l.indexOf(':'); return i > 0 ? [l.slice(2, i).trim(), l.slice(i + 1).trim()] : ['', l.slice(2)]; };
+---
+{isList ? (
+  <ul class="gloss">{lines.map((l) => { const [k, v] = split(l); return <li>{k && <span class="gloss-k">{k}</span>}{v}</li>; })}</ul>
+) : lines.map((l) => <p>{l}</p>)}

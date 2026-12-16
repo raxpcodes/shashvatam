@@ -1,0 +1,17 @@
+---
+import Leaf from '../layouts/Leaf.astro';
+import VerseList from './VerseList.astro';
+import Lotus from './Lotus.astro';
+import { deva, type Verse } from '../lib/verses';
+interface Props { title: string; kicker: string; verses: Verse[]; current?: string; groupBy?: 'source' | 'type' }
+const { title, kicker, verses, current, groupBy } = Astro.props;
+---
+<Leaf title={title} current={current}>
+  <header class="list-head">
+    <p class="kicker">{kicker}</p>
+    <h1 class="section">{title}</h1>
+    <p class="list-count">{deva(String(verses.length))} पद</p>
+    <Lotus />
+  </header>
+  {verses.length ? <VerseList verses={verses} groupBy={groupBy} /> : <p class="empty">अभी यहाँ कुछ नहीं जोड़ा गया है।</p>}
+</Leaf>

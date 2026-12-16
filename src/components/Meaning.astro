@@ -1,0 +1,10 @@
+---
+// On wide screens the meaning is open; on phones it folds away until tapped.
+import MeaningText from './MeaningText.astro';
+interface Props { text: string; id?: string }
+const { text, id } = Astro.props;
+---
+<details class="meaning" open data-fold>
+  <summary>अर्थ</summary>
+  <div id={id}><MeaningText text={text} /></div>
+</details>

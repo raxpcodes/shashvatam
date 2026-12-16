@@ -1,0 +1,8 @@
+---
+interface Props { body: string; type?: string }
+const { body, type = '' } = Astro.props;
+const lines = body.trim().split(/\n+/).map((l) => l.trim()).filter(Boolean);
+// A line that is only a metre name (दोहा, सोरठा, छंद) is shown as a small label.
+const isLabel = (l: string) => /^(दोहा|सोरठा|छंद|फलश्रुति)$/.test(l);
+---
+<p class={`verse verse-${type}`} lang="hi">{lines.map((l) => isLabel(l) ? <span class="line line-label">{l}</span> : <span class="line">{l}</span>)}</p>

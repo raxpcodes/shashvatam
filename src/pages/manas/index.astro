@@ -1,0 +1,12 @@
+---
+import Contents from '../../components/Contents.astro';
+import Leaf from '../../layouts/Leaf.astro';
+import { allVerses, deva } from '../../lib/verses';
+import { KANDS } from '../../lib/taxonomy';
+const list = await allVerses();
+---
+<Leaf title="श्रीरामचरितमानस">
+  <h1 class="section">श्रीरामचरितमानस</h1>
+  <p class="lede">काण्ड के क्रम में</p>
+  <Contents title="काण्ड" items={Object.entries(KANDS).map(([k, t]) => ({ href: `/manas/${k}`, name: t.hi, count: list.filter((v) => v.data.kand === k).length }))} />
+</Leaf>

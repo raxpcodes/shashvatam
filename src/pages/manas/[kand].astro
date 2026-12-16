@@ -1,0 +1,11 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { allVerses } from '../../lib/verses';
+import { KANDS } from '../../lib/taxonomy';
+export async function getStaticPaths() {
+  const list = await allVerses();
+  return Object.keys(KANDS).map((kand) => ({ params: { kand }, props: { verses: list.filter((v) => v.data.kand === kand) } }));
+}
+const { kand } = Astro.params;
+---
+<ListPage title={KANDS[kand!].hi} kicker="श्रीरामचरितमानस" verses={Astro.props.verses} groupBy="type" />

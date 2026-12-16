@@ -1,0 +1,31 @@
+---
+// Section listing: verses grouped by where they come from (kand or source).
+// Each entry shows the opening half-line, then "…", and its exact place.
+import { firstLine, deva, stanzas, type Verse } from '../lib/verses';
+import { KANDS, TYPES } from '../lib/taxonomy';
+interface Props { verses: Verse[]; groupBy?: 'source' | 'type' }
+const { verses, groupBy = 'source' } = Astro.props;
+const keyOf = (v: Verse) =>
+  groupBy === 'type' ? TYPES[v.data.type].plural
+  : v.data.kand ? `${v.data.source ?? 'श्रीरामचरितमानस'} · ${KANDS[v.data.kand].hi}` : v.data.source ?? 'अन्य';
+const groups = new Map<string, Verse[]>();
+for (const v of verses) groups.set(keyOf(v), [...(groups.get(keyOf(v)) ?? []), v]);
+---
+{[...groups.entries()].map(([name, vs]) => (
+  <section class="vgroup">
+    <h2 class="vgroup-title"><span>{name}</span><span class="vgroup-count">{deva(String(vs.length))}</span></h2>
+    <ol class="vlist">
+      {vs.map((v) => (
+        <li>
+          <a href={`/verse/${v.id}`}>
+            {stanzas(v).length > 1 && v.data.type !== 'chaupai'
+              ? <span class="v-open" lang="hi">{v.data.title}<span class="v-more"> · {deva(String(stanzas(v).length))} {v.data.type === 'stotra' ? 'श्लोक' : TYPES[v.data.type].hi}</span></span>
+              : <span class="v-open" lang="hi">{firstLine(v)}<span class="v-more"> …</span></span>}
+            {v.data.location && <span class="v-where">{deva(v.data.location)}</span>}
+            <span class="v-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}

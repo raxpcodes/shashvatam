@@ -1,0 +1,12 @@
+---
+// शब्दार्थ: "शब्द — अर्थ; शब्द — अर्थ" shown as a flowing glossary.
+interface Props { text: string }
+const pairs = Astro.props.text.split(';').map((p) => p.trim()).filter(Boolean).map((p) => {
+  const [w, ...m] = p.split('—');
+  return [w.trim(), m.join('—').trim()];
+});
+---
+<details class="meaning words" open data-fold>
+  <summary>शब्दार्थ</summary>
+  <p class="wordlist">{pairs.map(([w, m]) => <span class="wp"><span class="ww">{w}</span><span class="wd"> – </span>{m}</span>)}</p>
+</details>

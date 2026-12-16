@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import { TYPES } from '../lib/taxonomy';
+interface Props { title: string; description?: string; current?: string }
+const { title, description = 'प्रिय चौपाइयाँ, दोहे, श्लोक और स्तोत्र', current } = Astro.props;
+const siteName = 'शाश्वतम्';
+---
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? siteName : `${title} · ${siteName}`}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <script is:inline>
+      // Fold meanings on phones before first paint of the content.
+      document.addEventListener('DOMContentLoaded', () => {
+        if (matchMedia('(max-width: 600px)').matches) document.querySelectorAll('details[data-fold]').forEach((d) => d.removeAttribute('open'));
+      });
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="top">
+          <a class="name" href="/">शाश्वतम्</a>
+          <a class="manas" href="/manas">श्रीरामचरितमानस</a>
+        </div>
+        <nav class="typenav" aria-label="प्रकार">
+          {Object.entries(TYPES).map(([k, t]) => <a href={`/type/${k}`} aria-current={current === k ? 'page' : undefined}>{t.hi}</a>)}
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="foot">॥ श्री सीताराम ॥</footer>
+    </div>
+  </body>
+</html>

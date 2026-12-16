@@ -1,0 +1,10 @@
+# Write new verses here, separated by a line of three dashes. Then run: npm run add
+# Example (remove the # signs to use it):
+# type: chaupai
+# source: श्रीरामचरितमानस
+# kand: sundar
+# deity: हनुमान
+# themes: साहस, सेवा
+# meaning: हिन्दी अर्थ यहाँ
+# प्रबिसि नगर कीजे सब काजा ।
+# हृदयँ राखि कोसलपुर राजा ॥

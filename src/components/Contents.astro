@@ -1,0 +1,16 @@
+---
+// A book-style index: name, dotted leader, count. Empty sections are shown quietly.
+import { deva } from '../lib/verses';
+interface Props { title: string; items: { href: string; name: string; count: number }[] }
+const { title, items } = Astro.props;
+---
+<section class="contents" aria-label={title}>
+  <h2 class="contents-title"><span>{title}</span></h2>
+  <ol>
+    {items.map((it) => (
+      <li class={it.count ? '' : 'is-empty'}>
+        <a href={it.href}><span class="c-name">{it.name}</span><span class="c-dots" aria-hidden="true"></span><span class="c-count">{deva(String(it.count))}</span></a>
+      </li>
+    ))}
+  </ol>
+</section>

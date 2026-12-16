@@ -1,0 +1,11 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { allVerses } from '../../lib/verses';
+import { TYPES } from '../../lib/taxonomy';
+export async function getStaticPaths() {
+  const list = await allVerses();
+  return Object.keys(TYPES).map((type) => ({ params: { type }, props: { verses: list.filter((v) => v.data.type === type) } }));
+}
+const { type } = Astro.params;
+---
+<ListPage title={TYPES[type!].plural} kicker="प्रकार" verses={Astro.props.verses} current={type} />

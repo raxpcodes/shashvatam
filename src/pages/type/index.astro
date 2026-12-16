@@ -1,0 +1,12 @@
+---
+import Contents from '../../components/Contents.astro';
+import Leaf from '../../layouts/Leaf.astro';
+import { allVerses, deva } from '../../lib/verses';
+import { TYPES } from '../../lib/taxonomy';
+const list = await allVerses();
+---
+<Leaf title="प्रकार">
+  <h1 class="section">प्रकार</h1>
+  <p class="lede">चौपाई, दोहा, श्लोक, स्तोत्र और अन्य</p>
+  <Contents title="प्रकार" items={Object.entries(TYPES).map(([k, t]) => ({ href: `/type/${k}`, name: t.plural, count: list.filter((v) => v.data.type === k).length }))} />
+</Leaf>

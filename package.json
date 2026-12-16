@@ -1,0 +1,20 @@
+{
+  "name": "shashvatam",
+  "version": "1.0.0",
+  "description": "A personal collection of favourite chaupai, dohas, shlokas and stotras",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "add": "node scripts/add-verses.mjs"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/noto-serif-devanagari": "^5.3.1",
+    "@fontsource/tiro-devanagari-sanskrit": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,57 @@
+---
+import Leaf from '../../layouts/Leaf.astro';
+import VerseText from '../../components/VerseText.astro';
+import Lotus from '../../components/Lotus.astro';
+import Meaning from '../../components/Meaning.astro';
+import { allVerses, firstLine, label, deva, stanzas, meanings, wordsOf } from '../../lib/verses';
+import Words from '../../components/Words.astro';
+import { TYPES, KANDS } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const list = await allVerses();
+  return list.map((v) => {
+    // पिछला / अगला stay within the same type.
+    const same = list.filter((x) => x.data.type === v.data.type);
+    const i = same.indexOf(v);
+    return { params: { id: v.id }, props: { v, prev: same[i - 1], next: same[i + 1] } };
+  });
+}
+const { v, prev, next } = Astro.props;
+const d = v.data;
+const st = stanzas(v);
+const mn = meanings(v);
+const wd = wordsOf(v);
+// Several stanzas with a meaning each are read stanza by stanza.
+const paired = st.length > 1 && mn.length === st.length;
+---
+<Leaf title={d.title} description={mn[0]} current={d.type}>
+  <article>
+    <p class="eyebrow">{label(v).map((p) => <span>{p}</span>)}</p>
+    {st.length > 1 && <h1 class="verse-title">{d.title}</h1>}
+    {paired ? st.map((s, i) => (
+      <div class="stanza">
+        <span class="stanza-num">{deva(String(i + 1))}</span>
+        <VerseText body={s} type={d.type} />
+        {wd[i] && <Words text={wd[i]} />}
+        <Meaning text={mn[i]} />
+      </div>
+    )) : (
+      <>
+        {st.map((s) => <div class="stanza"><VerseText body={s} type={d.type} /></div>)}
+        {(mn.length > 0 || wd.length > 0) && <Lotus />}
+        {wd.length > 0 && <Words text={wd.join('; ')} />}
+        {mn.length > 0 && <Meaning text={mn.join('\n')} />}
+      </>
+    )}
+    <section class="colophon">
+      <dl>
+        <dt>प्रकार</dt><dd><a href={`/type/${d.type}`}>{TYPES[d.type].hi}</a></dd>
+        {d.source && <><dt>स्रोत</dt><dd>{d.source}{d.kand && <>, <a href={`/manas/${d.kand}`}>{KANDS[d.kand].hi}</a></>}{d.location && <>, {deva(d.location)}</>}</dd></>}
+      </dl>
+    </section>
+    <nav class="pager" aria-label="क्रम">
+      {prev ? <a href={`/verse/${prev.id}`}><small>← पिछला {TYPES[d.type].hi}</small>{firstLine(prev)}</a> : <span />}
+      {next ? <a href={`/verse/${next.id}`} style="text-align:right"><small>अगला {TYPES[d.type].hi} →</small>{firstLine(next)}</a> : <span />}
+    </nav>
+  </article>
+</Leaf>
