@@ -42,7 +42,10 @@ const image = new URL('/og.jpg', Astro.site);
       <header class="masthead">
         <div class="top">
           <a class="name" href="/">शाश्वतम्</a>
-          <a class="manas" href="/manas">श्रीरामचरितमानस</a>
+          <div class="top-links">
+            <a class="manas" href="/manas">श्रीरामचरितमानस</a>
+            <a class="find" href="/khoj" aria-label="खोज" aria-current={current === 'khoj' ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>खोज</span></a>
+          </div>
         </div>
         <nav class="typenav" aria-label="प्रकार">
           {Object.entries(TYPES).map(([k, t]) => <a href={`/type/${k}`} aria-current={current === k ? 'page' : undefined}>{t.hi}</a>)}

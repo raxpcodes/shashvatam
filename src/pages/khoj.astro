@@ -1,0 +1,179 @@
+---
+// खोज: search every verse by its text, title, source and अर्थ, right in the browser.
+import Leaf from '../layouts/Leaf.astro';
+import Lotus from '../components/Lotus.astro';
+import { allVerses, label, deva, meanings, wordsOf } from '../lib/verses';
+
+const isLabel = (l: string) => /^(दोहा|सोरठा|छंद|फलश्रुति)$/.test(l);
+const list = await allVerses();
+const index = list.map((v) => ({
+  id: v.id,
+  t: v.data.title,
+  w: [...label(v), v.data.location ? deva(v.data.location) : ''].filter(Boolean).join(' · '),
+  s: [v.data.source ?? '', ...label(v)].join(' '),
+  l: (v.body ?? '').split('\n').map((x) => x.trim()).filter((x) => x && !isLabel(x)).map((x) => x.replace(/\s+(?=[।॥])/g, '\u00a0').replace(/(?<=॥)\s+(?=[०-९\d])/g, '\u00a0')),
+  m: meanings(v).join(' ').replace(/^\* /gm, '').replace(/\s+/g, ' '),
+  d: wordsOf(v).join(' '),
+}));
+const ideas = ['राम नाम', 'शिव', 'कबीर', 'गुरु', 'हनुमान', 'सीता'];
+---
+<Leaf title="खोज" current="khoj" description="शाश्वतम् के सभी पदों में खोजें — शब्द, स्रोत या अर्थ से।">
+  <section class="search">
+    <p class="kicker">खोज</p>
+    <form class="search-box" role="search" action="/khoj" onsubmit="return false">
+      <svg class="search-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      <input id="q" name="q" type="search" lang="hi" autocomplete="off" spellcheck="false" placeholder="हिन्दी या अंग्रेज़ी में खोजें…" aria-label="खोजें" autofocus />
+    </form>
+    <p class="search-ideas" id="ideas">जैसे&nbsp; {ideas.map((w, i) => <>{i > 0 && <span class="dot" aria-hidden="true">·</span>}<button type="button" class="idea">{w}</button></>)}</p>
+    <p class="search-count" id="count" aria-live="polite"></p>
+    <ol class="results" id="results"></ol>
+    <div class="search-empty" id="empty" hidden>
+      <Lotus />
+      <p>इस शब्द से कोई पद नहीं मिला।<br />कोई और शब्द, या उसका छोटा रूप आज़माएँ।</p>
+    </div>
+  </section>
+  <script type="application/json" id="s-data" set:html={JSON.stringify(index)} />
+  <script is:inline>
+    (() => {
+      const data = JSON.parse(document.getElementById('s-data').textContent);
+      const $ = (id) => document.getElementById(id);
+      const q = $('q'), out = $('results'), count = $('count'), empty = $('empty'), ideas = $('ideas');
+      const digits = (n) => String(n).replace(/\d/g, (d) => '०१२३४५६७८९'[d]);
+      const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Forgiving match: ँ and ं are treated alike, a nukta is optional, ॥ / । are ignored.
+      const pattern = (word) => [...word.replace(/[़।॥,]/g, '').replace(/ँ/g, 'ं')].map((c) => (c === 'ं' ? '[ंँ]' : esc(c)) + '़?').join('');
+
+      // English typing: both the typed word and every Devanagari word are reduced to a hidden
+      // "sound key": consonants plus the vowels i, u, e/y, o (the vowel a, long or short, is left out,
+      // because English spellings of it vary so much). So ram / raam / rama all find राम, shiv / shiva find शिव.
+      // Nothing in English is ever shown on the page.
+      const CONS = { क: 'k', ख: 'k', ग: 'g', घ: 'g', ङ: 'n', च: 'c', छ: 'c', ज: 'j', झ: 'j', ञ: 'n', ट: 't', ठ: 't', ड: 'd', ढ: 'd', ण: 'n', त: 't', थ: 't', द: 'd', ध: 'd', न: 'n', प: 'p', फ: 'p', ब: 'b', भ: 'b', म: 'm', य: 'y', र: 'r', ल: 'l', ळ: 'l', व: 'v', श: 's', ष: 's', स: 's', ह: 'h' };
+      const VOW = { अ: 'a', आ: 'a', इ: 'i', ई: 'i', उ: 'u', ऊ: 'u', ए: 'y', ऐ: 'y', ओ: 'o', औ: 'o', ऋ: 'ri' };
+      const SIGN = { 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'े': 'y', 'ै': 'y', 'ो': 'o', 'ौ': 'o', 'ृ': 'ri' };
+      const NASAL = 'नमङञण', SOFT = 'यरलवहनम';
+      const keyCache = new Map();
+      const devaKey = (word) => {
+        if (keyCache.has(word)) return keyCache.get(word);
+        const w = word.normalize('NFD').replace(/\u093C/g, '').replace(/ज्ञ/g, 'G').replace(/ॐ/g, 'ओम');
+        let out = '';
+        for (let i = 0; i < w.length; i++) {
+          const ch = w[i];
+          if (ch === 'G') out += 'g';
+          else if (CONS[ch]) {
+            // a nasal joined to the next consonant (न्द, म्ब…) sounds like ं, which is left out too
+            if (NASAL.includes(ch) && w[i + 1] === '्' && CONS[w[i + 2]] && !SOFT.includes(w[i + 2])) continue;
+            out += CONS[ch];
+          } else if (SIGN[ch]) out += SIGN[ch];
+          else if (VOW[ch]) out += !out ? VOW[ch] : VOW[ch] === 'a' ? '' : VOW[ch];
+        }
+        keyCache.set(word, out);
+        return out;
+      };
+      const latinKey = (word) => {
+        let w = word.toLowerCase().replace(/[^a-z]/g, '');
+        w = w.replace(/ksh|x/g, 'ks').replace(/chh|ch/g, 'c').replace(/sh/g, 's').replace(/kh/g, 'k').replace(/gh/g, 'g')
+          .replace(/th/g, 't').replace(/dh/g, 'd').replace(/ph|f/g, 'p').replace(/bh/g, 'b').replace(/jh/g, 'j')
+          .replace(/gy|jn/g, 'g').replace(/w/g, 'v').replace(/z/g, 'j').replace(/q/g, 'k').replace(/([aiu])h$/, '$1');
+        w = w.replace(/n(?=[cdgjkt])|m(?=[bp])/g, ''); // shambhu ≈ शंभु, ganga ≈ गंगा, but ramchandra keeps its m
+        w = w.replace(/ee|ii|y(?=[^aeiou]|$)(?<=[^aeiou]y)/g, 'i').replace(/oo|uu/g, 'u').replace(/ai/g, 'e').replace(/au/g, 'o');
+        const lead = /^[aeiou]/.test(w) ? w[0] : '';
+        return (lead + (lead ? w.slice(1) : w).replace(/a/g, '')).replace(/e/g, 'y'); // e ≈ y (jai ≈ जय)
+      };
+      const TOKEN = /[^\s।॥,;:!?()"'<>—–\-]+/g;
+      const tokens = (text) => text.match(TOKEN) || [];
+
+      // One matcher per typed word: Devanagari words match the text directly, English words by sound key.
+      const matcher = (word) => {
+        if (/[a-z]/i.test(word) && !/[\u0900-\u097F]/.test(word)) {
+          const k = latinKey(word);
+          if (k.length < 2) return null;
+          const hit = (t, loose) => { const dk = devaKey(t); return dk === k || (k.length >= 3 && dk.startsWith(k)) || (k.length >= 4 && dk.includes(k)) || (loose && (k.length >= 3 ? dk.includes(k) : k.length === 2 && (dk.startsWith(k) || dk.endsWith(k)))); };
+          return {
+            whole: (str) => tokens(str).some((t) => devaKey(t) === k),
+            part: (str) => tokens(str).some((t) => hit(t, false)),
+            loose: (str) => tokens(str).some((t) => hit(t, true)),
+            mark: (html, loose) => html.replace(TOKEN, (t) => (hit(t, loose) ? '<mark>' + t + '</mark>' : t)),
+          };
+        }
+        const re = new RegExp(pattern(word));
+        const whole = new RegExp('(^|[\\s।॥,;:!?("])' + pattern(word));
+        return {
+          whole: (str) => whole.test(str),
+          part: (str) => re.test(str),
+          loose: (str) => re.test(str),
+          mark: (html) => html.replace(new RegExp('[^\\s।॥,;:!?()"<>]*' + re.source + '[^\\s।॥,;:!?()"<>]*', 'g'), (m) => '<mark>' + m + '</mark>'),
+          re,
+        };
+      };
+      // Highlight the whole word around a match, so Devanagari letters are never split.
+      const mark = (text, ms, loose = false) => {
+        let html = text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        [...ms].sort((a, b) => (a.re ? 1 : 0) - (b.re ? 1 : 0)).forEach((m) => { html = m.mark(html, loose); });
+        return html.replace(/<\/mark>(\s*)<mark>/g, '$1');
+      };
+      const clip = (text, m, n = 70) => {
+        let i = -1;
+        if (m.re) i = text.search(m.re);
+        else { const t = tokens(text).find((x) => m.part(x)); if (t) i = text.indexOf(t); }
+        if (i < 0) return text.length > n * 2 ? text.slice(0, n * 2).replace(/\s\S*$/, '') + ' …' : text;
+        const a = Math.max(0, i - n), b = Math.min(text.length, i + n);
+        let part = text.slice(a, b);
+        if (a > 0) part = part.replace(/^\S*\s/, ''); // never start or end mid-word
+        if (b < text.length) part = part.replace(/\s\S*$/, '');
+        return (a > 0 ? '…' : '') + part + (b < text.length ? ' …' : '');
+      };
+      const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+      function run() {
+        const words = q.value.trim().split(/\s+/).filter((w) => w.replace(/[़।॥,.]/g, '').length);
+        ideas.hidden = words.length > 0;
+        try { // keep the search in the address bar, so it can be shared or revisited
+          const url = new URL(location.href);
+          if (words.length) url.searchParams.set('q', q.value.trim()); else url.searchParams.delete('q');
+          history.replaceState(null, '', url);
+        } catch {}
+        out.replaceChildren();
+        empty.hidden = true;
+        if (!words.length) { count.textContent = ''; return; }
+        const ms = words.map(matcher).filter(Boolean);
+        if (!ms.length) { count.textContent = ''; empty.hidden = false; return; }
+        const hits = [];
+        data.forEach((v, order) => {
+          const text = v.l.join(' ');
+          let score = 0;
+          for (const m of ms) {
+            const s = (m.whole(text) ? 6 : m.part(text) ? 2 : 0) + (m.whole(v.t) ? 4 : m.loose(v.t) ? 2 : 0) + (m.loose(v.s) ? 2 : 0) + (m.whole(v.m) || m.whole(v.d) ? 1 : m.part(v.m) || m.part(v.d) ? .5 : 0);
+            if (!s) return; // every word must be found somewhere
+            score += s;
+          }
+          hits.push({ v, score, order });
+        });
+        hits.sort((a, b) => b.score - a.score || a.order - b.order);
+        count.textContent = hits.length ? digits(hits.length) + ' पद मिले' : '';
+        empty.hidden = hits.length > 0;
+        for (const { v } of hits.slice(0, 60)) {
+          const li = el('li');
+          const a = el('a', 'result');
+          a.href = '/verse/' + v.id;
+          const line = v.l.find((x) => ms.some((m) => m.whole(x))) || v.l.find((x) => ms.some((m) => m.part(x)));
+          const showTitle = v.l.length > 2 && !v.l[0].startsWith(v.t);
+          if (showTitle) a.append(el('span', 'r-title', mark(v.t, ms, true)));
+          a.append(el('span', 'r-line', mark(line || v.l[0], ms)));
+          a.append(el('span', 'r-where', mark(v.w, ms, true)));
+          if (!line && !ms.some((m) => m.loose(v.t)) && (v.m || v.d)) {
+            const m0 = ms.find((m) => m.part(v.m) || m.part(v.d)) || ms[0];
+            const src = m0.part(v.m) ? v.m : v.d;
+            a.append(el('span', 'r-gist', mark(clip(src, m0), ms)));
+          }
+          li.append(a);
+          out.append(li);
+        }
+      }
+      let timer;
+      q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+      ideas.addEventListener('click', (e) => { const b = e.target.closest('.idea'); if (b) { q.value = b.textContent; run(); q.focus(); } });
+      const start = new URLSearchParams(location.search).get('q');
+      if (start) { q.value = start; run(); }
+    })();
+  </script>
+</Leaf>
