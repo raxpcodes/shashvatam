@@ -208,10 +208,11 @@ footer.foot { margin-top: 4rem; font-size: .85rem; color: var(--ink-soft); text-
   .verse { font-size: clamp(1.7rem, 6.4vw, 2.1rem); line-height: 1.6; }
   .verse .line + .line { margin-top: .55em; }
   /* Sanskrit stotras and shlokas have long compound lines: a smaller size keeps each line whole. */
-  .verse-stotra, .verse-shloka { font-size: clamp(1.2rem, 5.2vw, 1.6rem); line-height: 1.75; }
+  .verse-stotra, .verse-shloka { font-size: clamp(1.3rem, 5.6vw, 1.7rem); line-height: 1.75; }
   .verse-stotra .line + .line, .verse-shloka .line + .line { margin-top: .4em; }
   .hero .verse { font-size: clamp(1.75rem, 6.8vw, 2.2rem); }
   .hero { min-height: 0; padding: 2rem 0 1rem; }
+  .notfound .verse { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
   .typenav { gap: .15rem 1.1rem; }
 }
 
