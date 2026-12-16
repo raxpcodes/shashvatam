@@ -32,7 +32,7 @@ const shareText = gist ? `${opening} — ${clip(gist, 140)}` : opening;
 <Leaf title={d.title} description={shareText} current={d.type}>
   <article>
     <p class="eyebrow">{label(v).map((p) => <span>{p}</span>)}</p>
-    {st.length > 1 && <h1 class="verse-title">{d.title}</h1>}
+    {st.length > 1 && !st[0].trim().startsWith(d.title) && <h1 class="verse-title">{d.title}</h1>}
     {paired ? st.map((s, i) => (
       <div class="stanza">
         <span class="stanza-num">{deva(String(i + 1))}</span>

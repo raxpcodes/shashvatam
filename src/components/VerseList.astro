@@ -19,7 +19,7 @@ for (const v of verses) groups.set(keyOf(v), [...(groups.get(keyOf(v)) ?? []), v
         <li>
           <a href={`/verse/${v.id}`}>
             {stanzas(v).length > 1 && v.data.type !== 'chaupai'
-              ? <span class="v-open" lang="hi">{v.data.title}<span class="v-more"> · {deva(String(stanzas(v).length))} {v.data.type === 'stotra' ? 'श्लोक' : TYPES[v.data.type].hi}</span></span>
+              ? <span class="v-open" lang="hi">{v.data.title}<span class="v-more"> · {deva(String(stanzas(v).length))} {({ stotra: 'श्लोक', santvani: 'दोहे' } as Record<string, string>)[v.data.type] ?? TYPES[v.data.type].hi}</span></span>
               : <span class="v-open" lang="hi">{firstLine(v)}<span class="v-more"> …</span></span>}
             {v.data.location && <span class="v-where">{deva(v.data.location)}</span>}
             <span class="v-arrow" aria-hidden="true">→</span>

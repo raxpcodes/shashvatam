@@ -48,7 +48,14 @@ const first = pool[0];
         $('h-kicker').textContent = i === today ? 'आज की वाणी' : 'एक और वाणी';
         $('h-eyebrow').replaceChildren(...v.eyebrow.map((t) => el('span', { textContent: t })));
         const p = el('p', { className: 'verse verse-' + v.type, lang: 'hi' });
-        p.replaceChildren(...v.lines.map((t) => el('span', { className: 'line', textContent: t })));
+        p.replaceChildren(...v.lines.map((t) => {
+          const line = el('span', { className: 'line' });
+          t = t.replace(/\s+(?=[।॥])/g, '\u00a0');
+          const hs = t.split(/(?<=,)\s+/);
+          if (hs.length < 2) { line.textContent = t; return line; }
+          hs.forEach((h, i) => { if (i) line.append(' '); line.append(el('span', { className: 'half', textContent: h })); });
+          return line;
+        }));
         $('h-verse').replaceChildren(p);
         $('h-meaning').replaceChildren(...v.meaning.split('\n').filter(Boolean).map((t) => el('p', { textContent: t })));
         $('h-link').href = '/verse/' + v.id;

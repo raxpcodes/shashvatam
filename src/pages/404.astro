@@ -1,19 +1,11 @@
 ---
 import Leaf from '../layouts/Leaf.astro';
-import VerseText from '../components/VerseText.astro';
 import Lotus from '../components/Lotus.astro';
-import Contents from '../components/Contents.astro';
-import { allVerses } from '../lib/verses';
-import { TYPES } from '../lib/taxonomy';
-const list = await allVerses();
 ---
 <Leaf title="पृष्ठ नहीं मिला" description="यह पृष्ठ नहीं मिला।">
   <section class="hero notfound">
-    <p class="kicker">पृष्ठ नहीं मिला</p>
-    <VerseText body={'जिन खोजा तिन पाइयाँ, गहरे पानी पैठ ।\nमैं बपुरा बूडन डरा, रहा किनारे बैठ ॥'} type="doha" />
-    <p class="eyebrow">संत कबीर</p>
+    <h1 class="nf-title">पृष्ठ नहीं मिला</h1>
     <Lotus />
-    <p class="nf-note">जिस पृष्ठ को आप खोज रहे हैं, वह यहाँ नहीं है।<br />नीचे की अनुक्रमणिका से आगे बढ़ें, या <a href="/">मुखपृष्ठ</a> पर लौटें।</p>
+    <p class="nf-note">जिस पृष्ठ को आप खोज रहे हैं, वह यहाँ नहीं है।<br /><a href="/">मुखपृष्ठ पर लौटें</a></p>
   </section>
-  <Contents title="अनुक्रमणिका" items={Object.entries(TYPES).map(([k, t]) => ({ href: `/type/${k}`, name: t.plural, count: list.filter((v) => v.data.type === k).length }))} />
 </Leaf>

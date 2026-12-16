@@ -193,14 +193,20 @@ h1.section { font-size: 2rem; font-weight: 600; margin: 0 0 .25rem; }
 footer.foot { margin-top: 4rem; font-size: .85rem; color: var(--ink-soft); text-align: center; }
 
 /* 404 */
-.notfound .kicker { margin-bottom: 1.25rem; }
-.notfound .eyebrow { margin: 1rem 0 0; }
+.nf-title { margin: 0; font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.4rem); font-weight: 600; color: var(--verse-ink); line-height: 1.3; }
+.notfound { min-height: min(60vh, 34rem); }
 .nf-note { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.9; margin: 0; }
 .nf-note a { color: var(--accent); }
 
 /* A line too long for the screen wraps with a hanging indent, so the break is clear. */
 .verse .line { padding-left: 1.2em; text-indent: -1.2em; }
+.verse .half { display: inline-block; text-indent: 0; }
 .hero .verse .line { padding-left: 0; text-indent: 0; }
+
+/* Tablets: long Sanskrit lines a little smaller so most stay on one line. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .verse-stotra, .verse-shloka, .verse-chhand { font-size: clamp(1.5rem, 1rem + 1.4vw, 1.85rem); }
+}
 
 /* Phones: the verse is the whole screen; meaning folds away until tapped. */
 @media (max-width: 600px) {
@@ -208,12 +214,14 @@ footer.foot { margin-top: 4rem; font-size: .85rem; color: var(--ink-soft); text-
   .verse { font-size: clamp(1.7rem, 6.4vw, 2.1rem); line-height: 1.6; }
   .verse .line + .line { margin-top: .55em; }
   /* Sanskrit stotras and shlokas have long compound lines: a smaller size keeps each line whole. */
-  .verse-stotra, .verse-shloka { font-size: clamp(1.3rem, 5.6vw, 1.7rem); line-height: 1.75; }
-  .verse-stotra .line + .line, .verse-shloka .line + .line { margin-top: .4em; }
+  .verse-stotra, .verse-shloka, .verse-chhand { font-size: clamp(1.3rem, 5.6vw, 1.7rem); line-height: 1.75; }
+  .verse-stotra .line + .line, .verse-shloka .line + .line, .verse-chhand .line + .line { margin-top: .4em; }
   .hero .verse { font-size: clamp(1.75rem, 6.8vw, 2.2rem); }
   .hero { min-height: 0; padding: 2rem 0 1rem; }
-  .notfound .verse { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
   .typenav { gap: .15rem 1.1rem; }
+}
+@media (max-width: 380px) {
+  .typenav { gap: .15rem .8rem; font-size: .95rem; }
 }
 
 @media print { body { background: none; } .typenav, .pager, .hero .actions { display: none; } }
