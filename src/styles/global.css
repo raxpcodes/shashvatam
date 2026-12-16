@@ -239,6 +239,10 @@ footer.foot { margin-top: 4rem; font-size: .85rem; color: var(--ink-soft); text-
 .hero .verse .line { padding-left: 0; text-indent: 0; }
 
 /* Tablets: long Sanskrit lines a little smaller so most stay on one line. */
+/* Desktop: Sanskrit stotras, shlokas and chhands have long lines; this size keeps every line whole. */
+@media (min-width: 1001px) {
+  .verse-stotra, .verse-shloka, .verse-chhand { font-size: 1.85rem; }
+}
 @media (min-width: 601px) and (max-width: 1000px) {
   .verse-stotra, .verse-shloka, .verse-chhand { font-size: clamp(1.5rem, 1rem + 1.4vw, 1.85rem); }
 }

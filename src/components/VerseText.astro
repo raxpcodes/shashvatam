@@ -7,7 +7,8 @@ const isLabel = (l: string) => /^(दोहा|सोरठा|छंद|फल�
 // A long line breaks at its comma on narrow screens (each half is kept whole), and stays one line on wide screens.
 const halves = (l: string) => l.split(/(?<=,)\s+/);
 // Keep a danda (। ॥) and verse numbers (॥ १ ॥) on the same line as the word before them.
-const glue = (l: string) => l.replace(/\s+(?=[।॥])/g, '\u00a0').replace(/(?<=॥)\s+(?=[०-९\d]+\s*॥)/g, '\u00a0').replace(/(?<=[०-९\d])\s+(?=॥)/g, '\u00a0');
+// (A line may break after ॥ even before a no-break space, so a word joiner is added there too.)
+const glue = (l: string) => l.replace(/\s+(?=[।॥])/g, '\u00a0').replace(/(?<=॥)\s+(?=[०-९\d]+\s*॥)/g, '\u2060\u00a0').replace(/(?<=[०-९\d])\s+(?=॥)/g, '\u00a0');
 ---
 <p class={`verse verse-${type}`} lang="hi">{lines.map((l) => isLabel(l)
   ? <span class="line line-label">{l}</span>

@@ -11,7 +11,7 @@ const index = list.map((v) => ({
   t: v.data.title,
   w: [...label(v), v.data.location ? deva(v.data.location) : ''].filter(Boolean).join(' · '),
   s: [v.data.source ?? '', ...label(v)].join(' '),
-  l: (v.body ?? '').split('\n').map((x) => x.trim()).filter((x) => x && !isLabel(x)).map((x) => x.replace(/\s+(?=[।॥])/g, '\u00a0').replace(/(?<=॥)\s+(?=[०-९\d])/g, '\u00a0')),
+  l: (v.body ?? '').split('\n').map((x) => x.trim()).filter((x) => x && !isLabel(x)).map((x) => x.replace(/\s+(?=[।॥])/g, '\u00a0').replace(/(?<=॥)\s+(?=[०-९\d])/g, '\u2060\u00a0')),
   m: meanings(v).join(' ').replace(/^\* /gm, '').replace(/\s+/g, ' '),
   d: wordsOf(v).join(' '),
 }));
