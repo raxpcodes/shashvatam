@@ -10,7 +10,9 @@ import { TYPES } from '../lib/taxonomy';
 const list = await allVerses();
 // Verse of the day: one chaupai, doha or shloka per calendar day (visitor's local date).
 // "एक और" shows another at random.
-const pool = list.filter((v) => ['chaupai', 'doha', 'shloka'].includes(v.data.type));
+// Hero shows only short pieces (at most 4 lines, i.e. two chaupais) so it never looks crowded.
+const HERO_MAX_LINES = 4;
+const pool = list.filter((v) => ['chaupai', 'doha', 'shloka'].includes(v.data.type) && stanzas(v)[0].split('\n').filter((l) => l.trim()).length <= HERO_MAX_LINES);
 const data = pool.map((v) => ({ id: v.id, type: v.data.type, eyebrow: label(v), lines: stanzas(v)[0].split('\n').map((l) => l.trim()), meaning: (meanings(v)[0] ?? '').replace(/^\* /gm, '') }));
 const first = pool[0];
 ---
