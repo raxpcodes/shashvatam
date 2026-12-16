@@ -23,8 +23,13 @@ const mn = meanings(v);
 const wd = wordsOf(v);
 // Several stanzas with a meaning each are read stanza by stanza.
 const paired = st.length > 1 && mn.length === st.length;
+// Link-preview text: the opening lines of the verse, then the start of its meaning.
+const opening = st[0].split('\n').map((l) => l.trim()).filter((l) => l && !/^(दोहा|सोरठा|छंद|फलश्रुति)$/.test(l)).slice(0, 2).join(' ');
+const gist = (mn[0] ?? '').replace(/^\* /gm, '').replace(/\s+/g, ' ').trim();
+const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
+const shareText = gist ? `${opening} — ${clip(gist, 140)}` : opening;
 ---
-<Leaf title={d.title} description={mn[0]} current={d.type}>
+<Leaf title={d.title} description={shareText} current={d.type}>
   <article>
     <p class="eyebrow">{label(v).map((p) => <span>{p}</span>)}</p>
     {st.length > 1 && <h1 class="verse-title">{d.title}</h1>}
