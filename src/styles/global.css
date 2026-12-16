@@ -1,9 +1,10 @@
-@import '@fontsource/noto-serif-devanagari/devanagari-400.css';
-@import '@fontsource/noto-serif-devanagari/devanagari-500.css';
-@import '@fontsource/noto-serif-devanagari/devanagari-600.css';
 @import '@fontsource/noto-serif-devanagari/latin-400.css';
 @import '@fontsource/noto-serif-devanagari/latin-600.css';
 @import '@fontsource/tiro-devanagari-sanskrit/devanagari-400.css';
+/* Devanagari Noto Serif, patched so the visarga (ः) has no headline bar (scripts/patch-visarga.py). */
+@font-face { font-family: 'Noto Serif Devanagari'; font-style: normal; font-display: swap; font-weight: 400; src: url('../fonts/noto-serif-devanagari-devanagari-400.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+@font-face { font-family: 'Noto Serif Devanagari'; font-style: normal; font-display: swap; font-weight: 500; src: url('../fonts/noto-serif-devanagari-devanagari-500.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+@font-face { font-family: 'Noto Serif Devanagari'; font-style: normal; font-display: swap; font-weight: 600; src: url('../fonts/noto-serif-devanagari-devanagari-600.woff2') format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
 
 :root {
   --paper: #f5e4b4;
@@ -226,6 +227,12 @@ h1.section { font-size: 2rem; font-weight: 600; margin: 0 0 .25rem; }
 .contents .is-empty a:hover { opacity: .8; }
 
 footer.foot { margin-top: 4rem; font-size: .85rem; color: var(--ink-soft); text-align: center; }
+footer.foot p { margin: 0; }
+/* Colophon: a short hairline, then the compiler's line, small and faded like a scribe's note. */
+footer.foot { margin-bottom: -3.25rem; }
+footer.foot .sign { margin-top: 3.5rem; font-size: .8rem; letter-spacing: .02em; opacity: .72; }
+footer.foot .sign::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 0 auto 1rem; background: var(--rule); }
+footer.foot .sig { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.12em; letter-spacing: .05em; }
 
 /* 404 */
 .nf-title { margin: 0; font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.4rem); font-weight: 600; color: var(--verse-ink); line-height: 1.3; }
