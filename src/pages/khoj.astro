@@ -4,7 +4,7 @@ import Leaf from '../layouts/Leaf.astro';
 import Lotus from '../components/Lotus.astro';
 import { allVerses, label, deva, meanings, wordsOf } from '../lib/verses';
 
-const isLabel = (l: string) => /^(दोहा|सोरठा|छंद|फलश्रुति)$/.test(l);
+const isLabel = (l: string) => /^(दोहा|सोरठा|छंद|फलश्रुति|श्री शुक उवाच|गजेन्द्र उवाच)$/.test(l);
 const list = await allVerses();
 const index = list.map((v) => ({
   id: v.id,

@@ -24,7 +24,7 @@ const wd = wordsOf(v);
 // Several stanzas with a meaning each are read stanza by stanza.
 const paired = st.length > 1 && mn.length === st.length;
 // Link-preview text: the opening lines of the verse, then the start of its meaning.
-const opening = st[0].split('\n').map((l) => l.trim()).filter((l) => l && !/^(दोहा|सोरठा|छंद|फलश्रुति)$/.test(l)).slice(0, 2).join(' ');
+const opening = st[0].split('\n').map((l) => l.trim()).filter((l) => l && !/^(दोहा|सोरठा|छंद|फलश्रुति|श्री शुक उवाच|गजेन्द्र उवाच)$/.test(l)).slice(0, 2).join(' ');
 const gist = (mn[0] ?? '').replace(/^\* /gm, '').replace(/\s+/g, ' ').trim();
 const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
 const shareText = gist ? `${opening} — ${clip(gist, 140)}` : opening;
