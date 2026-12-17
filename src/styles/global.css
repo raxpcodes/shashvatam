@@ -243,6 +243,8 @@ footer.foot .sig { font-family: Georgia, 'Times New Roman', serif; font-style: i
 /* A line too long for the screen wraps with a hanging indent, so the break is clear. */
 .verse .line { padding-left: 1.2em; text-indent: -1.2em; }
 .verse .half { display: inline-block; text-indent: 0; }
+/* When a line or half must wrap, share the words evenly between rows so no word or two is left dangling. */
+.verse .line, .verse .half { text-wrap: balance; }
 .hero .verse .line { padding-left: 0; text-indent: 0; }
 
 /* Tablets: long Sanskrit lines a little smaller so most stay on one line. */
