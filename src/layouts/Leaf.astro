@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { TYPES } from '../lib/taxonomy';
+import Lotus from '../components/Lotus.astro';
 interface Props { title: string; description?: string; current?: string; noindex?: boolean }
 const { title, description = 'प्रिय चौपाइयाँ, दोहे, श्लोक और स्तोत्र', current, noindex = false } = Astro.props;
 const siteName = 'शाश्वतम्';
@@ -36,6 +37,20 @@ const image = new URL('/og.jpg', Astro.site);
         if (matchMedia('(max-width: 600px)').matches) document.querySelectorAll('details[data-fold]').forEach((d) => d.removeAttribute('open'));
       });
     </script>
+    <script is:inline>
+      // "श्रीजानकीवल्लभो विजयते" splash: only inside the installed app, at most once a day. Runs before first paint, so normal browser tabs never see it.
+      (function () {
+        try {
+          var app = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+          if (!app) return;
+          var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+          if (localStorage.getItem('splash-day') === today) return;
+          localStorage.setItem('splash-day', today);
+          document.documentElement.classList.add('splash');
+          var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = '/splash/sitaram-krida.webp'; document.head.appendChild(l);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Installable app: manifest, icons, theme colour, iOS home-screen tags -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -52,6 +67,11 @@ const image = new URL('/og.jpg', Astro.site);
     </script>}
   </head>
   <body>
+    <div class="splash-screen" aria-hidden="true"><div class="splash-inner"><img class="splash-art" data-src="/splash/sitaram-krida.webp" width="760" height="1000" alt="" decoding="async" /><p class="verse">॥ श्रीजानकीवल्लभो विजयते ॥</p><Lotus /></div></div>
+    <script is:inline>
+      // Load the picture only when the splash shows; remove the splash once it has faded (the fade itself is pure CSS, so it ends even if this never runs).
+      (function () { var s = document.querySelector('.splash-screen'); if (!s || !document.documentElement.classList.contains('splash')) return; var i = s.querySelector('img'); i.src = i.dataset.src; s.addEventListener('animationend', function (e) { if (e.target === s) { s.remove(); document.documentElement.classList.remove('splash'); } }); })();
+    </script>
     <div class="wrap">
       <header class="masthead">
         <div class="top">

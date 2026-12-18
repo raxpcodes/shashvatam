@@ -22,7 +22,7 @@ export default function pwa() {
         const version = hash.digest('hex').slice(0, 12);
         const precache = [
           '/', '/offline/', '/khoj/',
-          '/paper.webp', '/fit-verse.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png',
+          '/paper.webp', '/fit-verse.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/splash/sitaram-krida.webp',
           ...files.filter((f) => f.startsWith('/_astro/') && /\.(css|js|woff2)$/.test(f)),
         ];
         const missing = precache.filter((p) => !files.includes(p.endsWith('/') ? p + 'index.html' : p));

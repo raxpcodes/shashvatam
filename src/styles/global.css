@@ -278,3 +278,29 @@ footer.foot .sig { font-family: Georgia, 'Times New Roman', serif; font-style: i
 }
 
 @media print { body { background: none; } .typenav, .pager, .hero .actions { display: none; } }
+
+/* "श्रीजानकीवल्लभो विजयते" splash, installed app only (class set by an inline script in Leaf.astro). Hidden everywhere else.
+   The words use the hero verse's own type: Noto Serif Devanagari 500 in the soft verse ink. */
+.splash-screen { display: none; }
+html.splash .splash-screen {
+  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--paper) url('/paper.webp') center / cover no-repeat;
+  animation: splash-out .45s ease-in 1.2s forwards;
+}
+.splash-inner { text-align: center; padding: 0 1rem 8vh; animation: splash-in .6s ease-out both; }
+.splash-screen .verse { white-space: nowrap; font-size: clamp(1.3rem, 7.2vw, 2.5rem); line-height: 1.6; letter-spacing: .01em; }
+.splash-art { display: block; width: auto; height: min(46vh, 26rem, 95vw * 1000 / 760); margin: 0 auto 1.6rem;
+  filter: sepia(.1) saturate(.92);
+  /* Rectangle whose four edges dissolve softly into the paper. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+  mask-composite: intersect; }
+.splash-screen .lotus { margin: 1.1rem auto 0; width: min(11rem, 50vw); }
+@keyframes splash-in { from { opacity: 0; transform: translateY(.3rem); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  html.splash .splash-screen { animation: splash-out .01s linear 1.2s forwards; }
+  .splash-inner { animation: none; }
+}
