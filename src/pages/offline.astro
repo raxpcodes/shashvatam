@@ -1,0 +1,12 @@
+---
+// Shown by the service worker (public/sw.js) when a page is opened offline and is not saved yet.
+import Leaf from '../layouts/Leaf.astro';
+import Lotus from '../components/Lotus.astro';
+---
+<Leaf title="इंटरनेट नहीं है" description="यह पृष्ठ अभी ऑफ़लाइन उपलब्ध नहीं है।" noindex>
+  <section class="hero notfound">
+    <h1 class="nf-title">इंटरनेट नहीं है</h1>
+    <Lotus />
+    <p class="nf-note">यह पृष्ठ अभी सहेजा नहीं गया है।<br />इंटरनेट से जुड़ने पर खुल जाएगा।<br /><a href="/">मुखपृष्ठ पर लौटें</a></p>
+  </section>
+</Leaf>

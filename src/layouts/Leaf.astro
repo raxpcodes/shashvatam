@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { TYPES } from '../lib/taxonomy';
-interface Props { title: string; description?: string; current?: string }
-const { title, description = 'प्रिय चौपाइयाँ, दोहे, श्लोक और स्तोत्र', current } = Astro.props;
+interface Props { title: string; description?: string; current?: string; noindex?: boolean }
+const { title, description = 'प्रिय चौपाइयाँ, दोहे, श्लोक और स्तोत्र', current, noindex = false } = Astro.props;
 const siteName = 'शाश्वतम्';
 const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -15,6 +15,7 @@ const image = new URL('/og.jpg', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <!-- Link previews (WhatsApp, Telegram, X…) -->
     <meta property="og:type" content="website" />
@@ -36,6 +37,19 @@ const image = new URL('/og.jpg', Astro.site);
       });
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Installable app: manifest, icons, theme colour, iOS home-screen tags -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f5e4b4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="शाश्वतम्" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="शाश्वतम्" />
+    {import.meta.env.PROD && <script is:inline>
+      // Offline reading: register the service worker (public build only; see src/pwa/sw.js).
+      if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+    </script>}
   </head>
   <body>
     <div class="wrap">
