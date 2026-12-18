@@ -11,7 +11,7 @@ const NETWORK_WAIT = 3000; // ms to wait for the network on a page before fallin
 const skip = (url) =>
   url.origin !== self.location.origin ||
   url.pathname.startsWith('/cdn-cgi/') ||
-  url.pathname === '/google7b295c9c2639fec9.html' ||
+  url.pathname.startsWith('/google7b295c9c2639fec9') || // the server redirects .html to the bare name
   url.pathname === '/sw.js';
 
 self.addEventListener('install', (event) => {

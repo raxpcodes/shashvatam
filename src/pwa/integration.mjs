@@ -16,7 +16,8 @@ export default function pwa() {
       'astro:build:done': ({ dir }) => {
         const root = fileURLToPath(dir);
         const files = walk(root).map((p) => '/' + relative(root, p).split(sep).join('/')).filter((f) => f !== '/sw.js').sort();
-        const hash = createHash('sha256');
+        const template = readFileSync(new URL('./sw.js', import.meta.url), 'utf8');
+        const hash = createHash('sha256').update(template);
         for (const f of files) hash.update(f).update(readFileSync(join(root, f)));
         const version = hash.digest('hex').slice(0, 12);
         const precache = [
@@ -26,7 +27,7 @@ export default function pwa() {
         ];
         const missing = precache.filter((p) => !files.includes(p.endsWith('/') ? p + 'index.html' : p));
         if (missing.length) throw new Error('sw precache: missing ' + missing.join(', '));
-        const src = readFileSync(new URL('./sw.js', import.meta.url), 'utf8')
+        const src = template
           .replace("'__VERSION__'", JSON.stringify(version))
           .replace('__PRECACHE__', JSON.stringify(precache, null, 2));
         writeFileSync(join(root, 'sw.js'), src);
