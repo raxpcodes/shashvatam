@@ -38,14 +38,13 @@ const image = new URL('/og.jpg', Astro.site);
       });
     </script>
     <script is:inline>
-      // "श्रीजानकीवल्लभो विजयते" splash: only inside the installed app, at most once a day. Runs before first paint, so normal browser tabs never see it.
+      // "श्रीजानकीवल्लभो विजयते" splash: only inside the installed app, once per app launch (not on in-app page changes). Runs before first paint, so normal browser tabs never see it.
       (function () {
         try {
           var app = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
           if (!app) return;
-          var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-          if (localStorage.getItem('splash-day') === today) return;
-          localStorage.setItem('splash-day', today);
+          if (sessionStorage.getItem('splash-shown')) return;
+          sessionStorage.setItem('splash-shown', '1');
           document.documentElement.classList.add('splash');
           var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = '/splash/sitaram-krida.webp'; document.head.appendChild(l);
         } catch (e) {}
