@@ -264,6 +264,8 @@ footer.foot .sig { font-family: Georgia, 'Times New Roman', serif; font-style: i
   /* Sanskrit stotras and shlokas have long compound lines: a smaller size keeps each line whole. */
   .verse-stotra, .verse-shloka, .verse-chhand { font-size: clamp(1.3rem, 5.6vw, 1.7rem); line-height: 1.75; }
   .verse-stotra .line + .line, .verse-shloka .line + .line, .verse-chhand .line + .line { margin-top: .4em; }
+  /* A long stotra whose padas should each stay on one line on a phone. */
+  .one-pada .verse { font-size: 3.85vw; line-height: 1.85; }
   .hero .verse { font-size: clamp(1.75rem, 6.8vw, 2.2rem); }
   .hero { min-height: 0; padding: 2rem 0 1rem; }
   .typenav { gap: .15rem 1.1rem; }

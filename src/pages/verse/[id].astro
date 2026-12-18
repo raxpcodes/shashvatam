@@ -30,7 +30,7 @@ const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/\s
 const shareText = gist ? `${opening} — ${clip(gist, 140)}` : opening;
 ---
 <Leaf title={d.title} description={shareText} current={d.type}>
-  <article>
+  <article class={v.id === 'radha-kripa-kataksh-stotra' ? 'one-pada' : undefined}>
     <p class="eyebrow">{label(v).map((p) => <span>{p}</span>)}</p>
     {st.length > 1 && !st[0].trim().startsWith(d.title) && <h1 class="verse-title">{d.title}</h1>}
     {paired ? st.map((s, i) => (
@@ -58,6 +58,6 @@ const shareText = gist ? `${opening} — ${clip(gist, 140)}` : opening;
       {prev ? <a href={`/verse/${prev.id}`}><small>← पिछला {TYPES[d.type].hi}</small>{firstLine(prev)}</a> : <span />}
       {next ? <a href={`/verse/${next.id}`} style="text-align:right"><small>अगला {TYPES[d.type].hi} →</small>{firstLine(next)}</a> : <span />}
     </nav>
-    {(d.type === 'chaupai' || d.type === 'doha' || d.type === 'santvani' || v.id === 'dwadash-jyotirlinga-laghu') && <script is:inline src="/fit-verse.js" defer></script>}
+    {(d.type === 'chaupai' || d.type === 'doha' || d.type === 'santvani' || ['dwadash-jyotirlinga-laghu', 'guru-stuti', 'guru-ashtakam', 'shiv-lingashtakam', 'radha-kripa-kataksh-stotra'].includes(v.id)) && <script is:inline src="/fit-verse.js" defer></script>}
   </article>
 </Leaf>
