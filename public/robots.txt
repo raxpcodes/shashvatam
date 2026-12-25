@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shashvatam.raxp.workers.dev/sitemap.xml
+Sitemap: https://shashvatam.raxp.dev/sitemap.xml

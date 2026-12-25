@@ -17,4 +17,4 @@ npm run dev     # local preview at http://localhost:4321
 npm run build   # static site in dist/
 ```
 
-Live at https://shashvatam.raxp.workers.dev (Cloudflare Workers; `wrangler.jsonc` serves `dist/`, auto-deploys on every push to main).
+Live at https://shashvatam.raxp.dev (Cloudflare Workers; `wrangler.jsonc` serves `dist/`, auto-deploys on every push to main).
