@@ -233,6 +233,8 @@ footer.foot { margin-bottom: -3.25rem; }
 footer.foot .sign { margin-top: 3.5rem; font-size: .8rem; letter-spacing: .02em; opacity: .72; }
 footer.foot .sign::before { content: ""; display: block; width: 2.5rem; height: 1px; margin: 0 auto 1rem; background: var(--rule); }
 footer.foot .sig { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.12em; letter-spacing: .05em; }
+footer.foot a.sig { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .25s ease, text-decoration-color .25s ease; }
+footer.foot a.sig:hover, footer.foot a.sig:focus-visible { color: var(--accent); text-decoration-style: solid; text-decoration-color: var(--accent); }
 
 /* 404 */
 .nf-title { margin: 0; font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.4rem); font-weight: 600; color: var(--verse-ink); line-height: 1.3; }
